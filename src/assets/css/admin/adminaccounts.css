@@ -1,0 +1,808 @@
+/* =========================================
+   HOMELINK ADMIN ACCOUNTS
+   Uses shared admindashboard.css
+========================================= */
+
+.admin-accounts-page {
+  --accounts-navy: #100b68;
+  --accounts-blue: #173f68;
+  --accounts-orange: #ff801b;
+  --accounts-border: #e9e9ed;
+  --accounts-muted: #858585;
+  background: #f6f7fb;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.admin-accounts-content {
+  min-width: 0;
+}
+
+.accounts-page-heading {
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.accounts-page-heading .admin-page-heading > div {
+  min-width: 0;
+}
+
+.accounts-page-heading .admin-page-description {
+  line-height: 1.6;
+}
+
+.accounts-page-heading .admin-heading-actions {
+  flex-shrink: 0;
+}
+
+.accounts-page-heading .admin-primary-button {
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.accounts-statistics-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 22px;
+}
+
+.accounts-statistics-grid .admin-stat-card {
+  min-width: 0;
+  min-height: 132px;
+  padding: 17px 18px;
+}
+
+.accounts-statistics-grid .admin-stat-top {
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.accounts-statistics-grid .admin-stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.accounts-statistics-grid .admin-stat-label {
+  margin-bottom: 5px;
+}
+
+.accounts-statistics-grid .admin-stat-card h2 {
+  margin-bottom: 5px;
+  font-size: 24px;
+}
+
+.accounts-statistics-grid .admin-stat-card > small {
+  display: block;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ACCOUNTS TABLE PANEL
+========================================= */
+
+.accounts-table-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.accounts-panel-heading {
+  min-height: 75px;
+  margin: 0;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eeeef3;
+}
+
+.accounts-panel-heading h2 {
+  font-size: 14px;
+}
+
+.accounts-panel-heading p {
+  line-height: 1.5;
+}
+
+.accounts-record-count {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #f0effa;
+  color: var(--accounts-navy);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* =========================================
+   FILTER BAR
+========================================= */
+
+.accounts-filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eeeef3;
+}
+
+.accounts-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 155px;
+}
+
+.accounts-filter-group label {
+  color: #777;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.accounts-filter-group select {
+  width: 100%;
+  height: 35px;
+  padding: 0 10px;
+  border: 1px solid #e4e5eb;
+  border-radius: 5px;
+  outline: none;
+  background: #fff;
+  color: #555;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.accounts-filter-group select:focus {
+  border-color: var(--accounts-navy);
+}
+
+.accounts-clear-button {
+  min-height: 35px;
+  margin-left: auto;
+  padding: 0 13px;
+  font-size: 9px;
+}
+
+/* =========================================
+   ACCOUNT TABLE
+========================================= */
+
+.accounts-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.accounts-table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.accounts-table thead {
+  background: #fafafd;
+}
+
+.accounts-table th {
+  padding: 13px 12px;
+  border-bottom: 1px solid #eeeef3;
+  background: #fafafd;
+  color: #9295a3;
+  text-align: left;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+}
+
+.accounts-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #f0f0f3;
+  color: #666879;
+  font-size: 9px;
+  vertical-align: middle;
+}
+
+.accounts-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.accounts-table tbody tr:hover {
+  background: #fcfcff;
+}
+
+/* ACCOUNT IDENTITY */
+
+.accounts-user {
+  min-width: 185px;
+  gap: 10px;
+}
+
+.accounts-user .admin-table-avatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eeedff;
+  color: var(--accounts-navy);
+  font-size: 9px;
+}
+
+.accounts-user strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #333;
+  font-size: 10px;
+}
+
+.accounts-user small {
+  display: block;
+  color: #999;
+  font-size: 8px;
+}
+
+/* ROLE BADGES */
+
+.accounts-role {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.accounts-role-super {
+  background: #f0eaff;
+  color: #7045ae;
+}
+
+.accounts-role-admin {
+  background: #eaf1ff;
+  color: #315da8;
+}
+
+.accounts-role-staff {
+  background: #fff3df;
+  color: #b77a1e;
+}
+
+/* STATUS BADGES */
+
+.accounts-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.accounts-status > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.accounts-status.is-active {
+  background: #eaf5ed;
+  color: #2e804c;
+}
+
+.accounts-status.is-inactive {
+  background: #f0f0f2;
+  color: #777985;
+}
+
+/* ACTION BUTTONS */
+
+.accounts-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.accounts-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 1px solid #e7e7ed;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.accounts-action-edit {
+  color: #315da8;
+}
+
+.accounts-action-edit:hover {
+  border-color: #315da8;
+  background: #eaf1ff;
+}
+
+.accounts-action-toggle {
+  color: #278657;
+}
+
+.accounts-action-toggle:hover {
+  border-color: #278657;
+  background: #eaf5ed;
+}
+
+.accounts-action-delete {
+  color: #d34e4e;
+}
+
+.accounts-action-delete:hover {
+  border-color: #d34e4e;
+  background: #fff0f0;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.accounts-empty-state {
+  padding: 45px 15px !important;
+  text-align: center !important;
+  white-space: normal;
+}
+
+.accounts-empty-icon {
+  margin-bottom: 8px;
+  color: #aaaabb;
+  font-size: 27px;
+}
+
+.accounts-empty-state strong {
+  display: block;
+  color: #33344e;
+  font-size: 12px;
+}
+
+.accounts-empty-state p {
+  margin: 7px 0 12px;
+  color: #999baa;
+  font-size: 9px;
+}
+
+.accounts-empty-state button {
+  padding: 8px 12px;
+  border: 1px solid var(--accounts-navy);
+  border-radius: 5px;
+  background: var(--accounts-navy);
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* =========================================
+   DEMO NOTICE
+========================================= */
+
+.accounts-demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 12px 14px;
+  border: 1px solid #e3e8f5;
+  border-radius: 7px;
+  background: #f0f3fc;
+  color: #5d6480;
+}
+
+.accounts-demo-notice > span {
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.accounts-demo-notice p {
+  margin: 0;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   NOTIFICATION EMPTY STATE
+========================================= */
+
+.accounts-no-notifications {
+  margin: 0;
+  padding: 20px 15px;
+  color: #999;
+  text-align: center;
+  font-size: 10px;
+}
+
+/* =========================================
+   ADD / EDIT MODAL
+========================================= */
+
+.accounts-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(13, 13, 40, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.accounts-modal {
+  width: min(100%, 530px);
+  max-height: 90vh;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+}
+
+.accounts-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #eeeef3;
+}
+
+.accounts-modal-header .admin-page-eyebrow {
+  margin-bottom: 7px;
+}
+
+.accounts-modal-header h2 {
+  margin: 0;
+  color: var(--accounts-navy);
+  font-size: 18px;
+}
+
+.accounts-modal-header p:last-child {
+  margin: 7px 0 0;
+  color: #9295a3;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.accounts-modal-close {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #f2f2f6;
+  color: #666;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.accounts-modal-close:hover {
+  background: #e9e9ef;
+}
+
+.accounts-form {
+  padding: 22px 24px 24px;
+}
+
+.accounts-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.accounts-form-group label {
+  color: #36374e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.accounts-form-group label span {
+  color: #e25353;
+}
+
+.accounts-form-group input,
+.accounts-form-group select {
+  width: 100%;
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid #e4e5ec;
+  border-radius: 5px;
+  outline: none;
+  background: #fff;
+  color: #38394e;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.accounts-form-group input:focus,
+.accounts-form-group select:focus {
+  border-color: var(--accounts-navy);
+  box-shadow: 0 0 0 2px rgba(16, 11, 104, 0.08);
+}
+
+.accounts-form-group input::placeholder {
+  color: #aaa;
+}
+
+.accounts-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.accounts-form-error {
+  margin: 0 0 12px;
+  color: #d34444;
+  font-size: 10px;
+}
+
+.accounts-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.accounts-modal-actions button {
+  min-height: 37px;
+}
+
+/* =========================================
+   DELETE CONFIRMATION MODAL
+========================================= */
+
+.accounts-delete-modal {
+  width: min(100%, 390px);
+  padding: 28px;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+}
+
+.accounts-delete-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #fff0f0;
+  color: #d94e4e;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.accounts-delete-modal h2 {
+  margin: 0 0 10px;
+  color: #20203f;
+  font-size: 17px;
+}
+
+.accounts-delete-modal p {
+  margin: 0;
+  color: #777b8c;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.accounts-delete-modal p strong {
+  color: #33344e;
+}
+
+.accounts-delete-modal .accounts-modal-actions {
+  justify-content: center;
+}
+
+.accounts-confirm-delete {
+  min-height: 37px;
+  padding: 0 15px;
+  border: 1px solid #d94e4e;
+  border-radius: 6px;
+  background: #d94e4e;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.accounts-confirm-delete:hover {
+  background: #bd3939;
+}
+
+/* =========================================
+   SUCCESS TOAST
+========================================= */
+
+.accounts-toast {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 40px);
+  padding: 13px 17px;
+  border: 1px solid #d6e9db;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  color: #34794c;
+  font-size: 10px;
+}
+
+.accounts-toast > span {
+  font-size: 15px;
+}
+
+.accounts-toast-enter-active,
+.accounts-toast-leave-active {
+  transition: all 0.25s ease;
+}
+
+.accounts-toast-enter-from,
+.accounts-toast-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* =========================================
+   RESPONSIVE: TABLET
+========================================= */
+
+@media (max-width: 1200px) {
+  .accounts-statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .accounts-table {
+    min-width: 950px;
+  }
+}
+
+@media (max-width: 900px) {
+  .accounts-page-heading {
+    align-items: flex-start;
+  }
+
+  .accounts-filter-bar {
+    flex-wrap: wrap;
+  }
+
+  .accounts-filter-group {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .accounts-clear-button {
+    margin-left: 0;
+  }
+}
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .admin-accounts-content {
+    padding: 24px 14px 18px;
+  }
+
+  .accounts-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .accounts-page-heading .admin-heading-actions {
+    width: 100%;
+  }
+
+  .accounts-page-heading .admin-heading-actions button {
+    width: 100%;
+  }
+
+  .accounts-statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .accounts-statistics-grid .admin-stat-card {
+    min-height: 115px;
+    padding: 12px;
+  }
+
+  .accounts-statistics-grid .admin-stat-card h2 {
+    font-size: 20px;
+  }
+
+  .accounts-statistics-grid .admin-stat-card > small {
+    font-size: 8px;
+  }
+
+  .accounts-panel-heading {
+    align-items: flex-start;
+    padding: 15px;
+  }
+
+  .accounts-filter-bar {
+    align-items: stretch;
+    padding: 14px;
+  }
+
+  .accounts-filter-group {
+    flex-basis: 100%;
+  }
+
+  .accounts-clear-button {
+    width: 100%;
+  }
+
+  .accounts-demo-notice {
+    align-items: flex-start;
+  }
+
+  .accounts-modal-overlay {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .accounts-modal-header,
+  .accounts-form {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .accounts-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .accounts-toast {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .accounts-statistics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .accounts-statistics-grid .admin-stat-card {
+    padding: 10px;
+  }
+
+  .accounts-statistics-grid .admin-stat-card h2 {
+    font-size: 18px;
+  }
+
+  .accounts-delete-modal {
+    padding: 22px 17px;
+  }
+}

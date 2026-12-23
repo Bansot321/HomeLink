@@ -1,0 +1,1002 @@
+/* =========================================
+   HOMELINK FACILITIES PAGE
+   Footer layout matches the corrected Bills page:
+   - footer stays at the bottom on short pages
+   - footer follows content on long pages
+   - footer never overlays the sidebar or main content
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+}
+
+.facilities-page {
+  --navy: #110b68;
+  --orange: #ff801b;
+  --cream: #fff8f2;
+  --purple: #887db7;
+  --border: #dedede;
+
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Sidebar and main content share one horizontal row */
+.facilities-content-wrapper {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 188px;
+  min-width: 188px;
+  flex-shrink: 0;
+  min-height: 100%;
+  background: #fff;
+  border-right: 1px solid #d8d8d8;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  position: relative;
+  z-index: 5;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  margin-bottom: 25px;
+  gap: 5px;
+}
+
+.logo-house {
+  width: 42px;
+  height: 42px;
+}
+
+.logo-house svg {
+  width: 100%;
+  height: 100%;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-text strong {
+  font-size: 15px;
+  color: #173f68;
+  font-weight: 800;
+}
+
+.logo-text strong span {
+  color: #ff801b;
+}
+
+.logo-text small {
+  font-size: 5px;
+  letter-spacing: 1px;
+  color: #7d7d7d;
+  margin-top: 4px;
+}
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-link {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: #17116e;
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 600;
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: 0.2s;
+}
+
+.sidebar-link span {
+  font-size: 13.8px;
+}
+
+.sidebar-link:hover {
+  background: #f4f4ff;
+}
+
+.sidebar-link.active {
+  background: #ffe2ca;
+  color: #ff7516;
+  border-color: #ffe2ca;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 14px;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.facilities-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 30px 35px;
+}
+
+.page-heading {
+  margin-bottom: 24px;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #110b68;
+}
+
+.page-heading p {
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #8b82b9;
+}
+
+/* =========================================
+   FACILITY BOX
+========================================= */
+
+.facility-section,
+.my-requests-section {
+  border: 1px solid #dcdcdc;
+  border-radius: 5px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+  padding: 13px 15px;
+  border-bottom: 1px solid #dedede;
+}
+
+.section-title h2,
+.requests-header h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.available-facility {
+  padding: 7px 14px;
+}
+
+.facility-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  min-height: 62px;
+}
+
+.facility-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: white;
+}
+
+.facility-icon svg {
+  width: 29px;
+  height: 29px;
+}
+
+.basketball-icon {
+  background: #940cff;
+}
+
+.chairs-icon {
+  background: #ff1688;
+}
+
+.facility-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.facility-details h3 {
+  font-size: 12px;
+  margin: 0 0 5px;
+  font-weight: 800;
+}
+
+.facility-details p {
+  color: #8982b6;
+  font-size: 9px;
+  margin: 0;
+}
+
+.request-button {
+  background: #ff801b;
+  border: none;
+  color: white;
+  min-width: 80px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.request-button:hover {
+  background: #ed6c08;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   MY REQUESTS
+========================================= */
+
+.my-requests-section {
+  margin-top: 16px;
+}
+
+.requests-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  border-bottom: 1px solid #dedede;
+}
+
+.view-all-button {
+  background: none;
+  border: none;
+  font-size: 9px;
+  color: #17116e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.request-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 14px;
+  border-bottom: 1px solid #dedede;
+}
+
+.request-list-item:last-child {
+  border-bottom: none;
+}
+
+.small-icon {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  font-size: 12px;
+}
+
+.small-icon span {
+  font-size: 12px;
+}
+
+.request-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.request-info h3 {
+  margin: 0 0 3px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.request-info p {
+  margin: 0;
+  color: #8c84b8;
+  font-size: 8px;
+}
+
+.request-status {
+  padding: 4px 9px;
+  border-radius: 15px;
+  font-size: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.request-status.approved {
+  color: #129a42;
+  background: #e0ffe9;
+}
+
+.request-status.completed {
+  color: #2770e9;
+  background: #dceaff;
+}
+
+.request-status.pending {
+  color: #d77a00;
+  background: #fff0d4;
+}
+
+.empty-requests {
+  padding: 25px;
+  text-align: center;
+  color: #888;
+}
+
+/* =========================================
+   FOOTER - SAME NORMAL-FLOW BEHAVIOR AS BILLS
+========================================= */
+
+.facilities-footer {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  min-height: 56px;
+  flex-shrink: 0;
+  margin-top: auto;
+  background: linear-gradient(90deg, #ffc99b, #ff8b2b);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 30px;
+  z-index: 6;
+  color: #160c68;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.footer-brand svg {
+  width: 36px;
+  height: 36px;
+}
+
+.footer-brand strong {
+  font-size: 12px;
+  font-weight: 800;
+  color: #173f68;
+}
+
+.footer-brand strong span {
+  color: #ff801b;
+}
+
+.footer-brand small {
+  display: block;
+  font-size: 5px;
+  letter-spacing: 1px;
+  margin-top: 3px;
+  color: #173f68;
+}
+
+.footer-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.footer-center nav {
+  display: flex;
+  gap: 13px;
+}
+
+.footer-center nav a {
+  color: #170b68;
+  text-decoration: none;
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.footer-center nav a:hover {
+  text-decoration: underline;
+}
+
+.footer-center p {
+  margin: 0;
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 8px;
+}
+
+.footer-socials a {
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* =========================================
+   MODAL BACKDROP
+========================================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 10, 54, 0.25);
+  z-index: 20;
+  animation: backdropFade 0.25s ease;
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   SLIDING DRAWER
+========================================= */
+
+.request-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(760px, calc(100vw - 188px));
+  height: 100vh;
+  background: #fff8f2;
+  z-index: 30;
+  box-shadow: -8px 0 30px rgba(22, 12, 75, 0.12);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.request-drawer.drawer-open {
+  transform: translateX(0);
+}
+
+.drawer-content {
+  min-height: 100%;
+  padding: 35px 32px 50px;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.drawer-header h2 {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0;
+  flex: 1;
+}
+
+.back-button,
+.close-button {
+  background: transparent;
+  border: none;
+  color: #130b68;
+  cursor: pointer;
+}
+
+.back-button {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.close-button {
+  font-size: 24px;
+  display: none;
+}
+
+/* =========================================
+   BASKETBALL FORM
+========================================= */
+
+.basketball-form > h3,
+.calendar-column > h3,
+.purpose-column > h3 {
+  font-size: 11px;
+  font-weight: 800;
+  margin: 0 0 10px 7px;
+}
+
+.time-slot-container {
+  background: white;
+  border: 1px solid #d8d0ca;
+  border-radius: 9px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.time-slot {
+  height: 38px;
+  background: white;
+  border: 1px solid #d8d8df;
+  border-radius: 8px;
+  color: #8981b9;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.time-slot:hover {
+  border-color: #ff801b;
+  color: #ff801b;
+}
+
+.time-slot.selected {
+  color: #ff801b;
+  background: #fff1e4;
+  border: 1px solid #ff801b;
+}
+
+.custom-time-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   CALENDAR AND PURPOSE
+========================================= */
+
+.basketball-details {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+}
+
+.calendar {
+  background: white;
+  border: 1px solid #d7d0ca;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 225px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.calendar-header strong {
+  font-size: 10px;
+  color: #7c76ad;
+}
+
+.calendar-header button {
+  border: none;
+  background: transparent;
+  color: #8981b7;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  gap: 5px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 8px;
+}
+
+.calendar-weekdays span {
+  font-size: 7px;
+  font-weight: 700;
+  color: #7c75ac;
+  padding: 4px 0;
+  background: #f1eff8;
+  border-radius: 10px;
+}
+
+.calendar-days button {
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #222;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.calendar-days button:hover:not(:disabled) {
+  background: #fff0e1;
+}
+
+.calendar-days button.today {
+  border: 1px solid #ff801b;
+}
+
+.calendar-days button.selected {
+  background: #ff801b;
+  color: white;
+}
+
+.calendar-days button:disabled {
+  cursor: default;
+}
+
+.purpose-column input {
+  width: 100%;
+  height: 39px;
+  border: 1px solid #d8d0ca;
+  border-radius: 7px;
+  background: white;
+  padding: 10px;
+  outline: none;
+  font-size: 10px;
+}
+
+.purpose-column input:focus,
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #ff801b;
+  box-shadow: 0 0 0 2px rgba(255, 128, 27, 0.1);
+}
+
+.submit-request-button {
+  background: #ff801b;
+  border: none;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.submit-request-button:hover {
+  background: #ec6d09;
+}
+
+.basketball-form > .submit-request-button {
+  display: block;
+  margin: 30px 0 0 auto;
+  min-width: 130px;
+}
+
+/* =========================================
+   CHAIRS FORM
+========================================= */
+
+.chairs-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(170px, 0.8fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.chairs-form {
+  background: white;
+  border: 1px solid #e0dcd7;
+  border-radius: 8px;
+  padding: 22px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.chairs-form > h3 {
+  margin: 0 0 18px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 17px;
+  flex: 1;
+  min-width: 0;
+}
+
+.form-group label {
+  color: #160b68;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  padding: 10px;
+  background: white;
+  outline: none;
+  font-size: 10px;
+  font-family: inherit;
+}
+
+.form-group input {
+  height: 35px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 65px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder,
+.purpose-column input::placeholder {
+  color: #aaa5c2;
+}
+
+.chairs-form .submit-request-button {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.guidelines-card {
+  background: #f1f6ff;
+  border: 1px solid #dce5f3;
+  border-radius: 8px;
+  padding: 17px;
+}
+
+.guidelines-card h3 {
+  margin: 0 0 12px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.guidelines-card ul {
+  padding-left: 13px;
+  margin: 0;
+}
+
+.guidelines-card li {
+  color: #65628d;
+  font-size: 8px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+  .facilities-main {
+    padding: 35px 20px 35px;
+  }
+
+  .request-drawer {
+    width: min(700px, calc(100vw - 188px));
+  }
+
+  .chairs-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .guidelines-card {
+    max-width: none;
+  }
+
+  .basketball-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .facilities-content-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    height: auto;
+  }
+
+  .sidebar-brand {
+    justify-content: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .sidebar-navigation {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .sidebar-link {
+    white-space: nowrap;
+    min-width: max-content;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .facilities-main {
+    margin-left: 0;
+    width: 100%;
+    max-width: none;
+    padding: 25px 12px 35px;
+  }
+
+  .facility-item {
+    gap: 8px;
+  }
+
+  .facility-details p {
+    line-height: 1.4;
+  }
+
+  .request-button {
+    min-width: 68px;
+    padding: 9px 7px;
+  }
+
+  .facilities-footer {
+    min-height: 54px;
+    padding: 5px 10px;
+  }
+
+  .footer-center nav {
+    gap: 5px;
+  }
+
+  .footer-center nav a {
+    font-size: 5px;
+  }
+
+  .footer-center p {
+    font-size: 5px;
+  }
+
+  .request-drawer {
+    width: 100%;
+  }
+
+  .drawer-content {
+    padding: 22px 16px 40px;
+  }
+
+  .drawer-header h2 {
+    font-size: 15px;
+  }
+
+  .close-button {
+    display: block;
+  }
+
+  .time-slot-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+  }
+
+  .basketball-details {
+    grid-template-columns: 1fr;
+  }
+
+  .chairs-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .chairs-form {
+    padding: 15px;
+  }
+
+  .form-row {
+    gap: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .facility-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .facility-details h3 {
+    font-size: 10px;
+  }
+
+  .facility-details p {
+    font-size: 8px;
+  }
+
+  .request-button {
+    font-size: 8px;
+    min-width: 60px;
+  }
+
+  .request-status {
+    padding: 4px 6px;
+    font-size: 7px;
+  }
+
+  .footer-brand svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .footer-brand strong {
+    font-size: 10px;
+  }
+}

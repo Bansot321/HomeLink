@@ -1,0 +1,598 @@
+/* =========================================
+   HOMELINK ADMIN FACILITIES MANAGEMENT
+========================================= */
+
+.facility-management-page {
+  --facility-navy: #100b68;
+  --facility-blue: #173f68;
+  --facility-orange: #ff801b;
+  --facility-cream: #fff8f2;
+  --facility-border: #e9e9ed;
+  --facility-muted: #858585;
+}
+
+/* PAGE CONTENT */
+
+.facility-management-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* STATISTICS */
+
+.facility-statistics-grid {
+  margin-bottom: 0;
+}
+
+.facility-statistics-grid .admin-stat-card {
+  min-width: 0;
+}
+
+/* PANEL HEADINGS */
+
+.facility-section-heading {
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.facility-section-heading > select,
+.facility-filter select {
+  min-width: 145px;
+  padding: 10px 13px;
+  border: 1px solid var(--facility-border);
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #333;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.facility-section-heading > select:focus,
+.facility-filter select:focus {
+  border-color: var(--facility-blue);
+}
+
+/* FACILITY CARDS */
+
+.facility-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.facility-admin-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--facility-border);
+  border-radius: 12px;
+  background: #fff;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.facility-admin-card:hover {
+  border-color: #c9c8dc;
+  box-shadow: 0 5px 18px rgba(16, 11, 104, 0.05);
+}
+
+.facility-admin-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.facility-admin-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 25px;
+}
+
+.facility-admin-icon.basketball {
+  background: #173f68;
+}
+
+.facility-admin-icon.chairs {
+  background: #ff801b;
+}
+
+.facility-admin-icon.other {
+  background: #887db7;
+}
+
+.facility-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.facility-availability > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.facility-availability.available {
+  background: #e9f7ef;
+  color: #25834e;
+}
+
+.facility-availability.unavailable {
+  background: #fff0ed;
+  color: #c94b3d;
+}
+
+.facility-admin-card-details {
+  margin-top: 20px;
+}
+
+.facility-admin-card-details h3 {
+  margin: 0 0 8px;
+  color: #242424;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.facility-admin-card-details > p {
+  min-height: 38px;
+  margin: 0;
+  color: var(--facility-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.facility-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  color: #666;
+  font-size: 11px;
+}
+
+.facility-location span {
+  color: var(--facility-orange);
+  font-size: 15px;
+}
+
+.facility-admin-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 19px;
+  padding-top: 15px;
+  border-top: 1px solid var(--facility-border);
+}
+
+.facility-admin-card-footer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.facility-admin-card-footer > div strong {
+  color: var(--facility-navy);
+  font-size: 17px;
+}
+
+.facility-admin-card-footer > div small {
+  color: var(--facility-muted);
+  font-size: 10px;
+}
+
+.facility-admin-card-footer .admin-text-button {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* EMPTY STATE */
+
+.facility-empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 25px;
+  color: var(--facility-muted);
+  text-align: center;
+}
+
+.facility-empty-state > span {
+  margin-bottom: 10px;
+  color: #aaa;
+  font-size: 28px;
+}
+
+.facility-empty-state strong {
+  color: #333;
+  font-size: 14px;
+}
+
+.facility-empty-state p {
+  margin: 7px 0 12px;
+  font-size: 12px;
+}
+
+/* REQUEST TABLE */
+
+.facility-request-table-wrapper {
+  width: 100%;
+  margin-top: 18px;
+  overflow-x: auto;
+}
+
+.facility-request-table {
+  min-width: 850px;
+}
+
+.facility-request-resident {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+}
+
+.facility-request-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f0effa;
+  color: var(--facility-navy);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.facility-request-resident strong {
+  color: #333;
+  font-size: 12px;
+}
+
+.facility-request-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.facility-request-name strong {
+  color: #333;
+  font-size: 12px;
+}
+
+.facility-request-name small {
+  color: var(--facility-muted);
+  font-size: 10px;
+}
+
+/* MODALS */
+
+.facility-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 15, 35, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.facility-management-modal,
+.facility-confirmation-modal {
+  width: min(100%, 510px);
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.18);
+}
+
+.facility-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 23px 25px;
+  border-bottom: 1px solid var(--facility-border);
+}
+
+.facility-modal-header p {
+  margin: 0 0 7px;
+  color: var(--facility-orange);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.facility-modal-header h2 {
+  margin: 0;
+  color: #242424;
+  font-size: 19px;
+}
+
+.facility-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: #f4f4f6;
+  color: #555;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.facility-modal-close:hover {
+  background: #ececf0;
+}
+
+.facility-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 23px 25px;
+}
+
+.facility-modal-information {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.facility-modal-information > span:first-child {
+  color: var(--facility-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.facility-modal-information p {
+  margin: 0;
+  color: #333;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.facility-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 17px 25px 23px;
+  border-top: 1px solid var(--facility-border);
+}
+
+.facility-modal-footer button {
+  min-height: 38px;
+}
+
+.facility-request-actions {
+  justify-content: space-between;
+}
+
+/* CONFIRMATION MODAL */
+
+.facility-confirmation-modal {
+  width: min(100%, 420px);
+  padding: 28px;
+  text-align: center;
+}
+
+.facility-confirmation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #fff4e8;
+  color: var(--facility-orange);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.facility-confirmation-modal h2 {
+  margin: 0;
+  color: #242424;
+  font-size: 18px;
+}
+
+.facility-confirmation-modal > p {
+  margin: 12px 0 22px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.facility-confirmation-modal > p strong {
+  color: #333;
+}
+
+.facility-confirmation-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.facility-confirmation-actions button {
+  min-width: 105px;
+  min-height: 38px;
+}
+
+/* REJECT BUTTON */
+
+.facility-reject-button {
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid #e9c8c4;
+  border-radius: 7px;
+  background: #fff;
+  color: #c94b3d;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.facility-reject-button:hover {
+  background: #fff4f2;
+}
+
+/* ADD FACILITY FORM */
+
+.facility-add-form {
+  padding: 23px 25px 0;
+}
+
+.facility-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.facility-form-group label {
+  color: #444;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.facility-form-group input,
+.facility-form-group textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--facility-border);
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #333;
+  font-family: inherit;
+  font-size: 12px;
+  resize: vertical;
+}
+
+.facility-form-group input:focus,
+.facility-form-group textarea:focus {
+  border-color: var(--facility-blue);
+}
+
+.facility-add-form .facility-modal-footer {
+  margin: 5px -25px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .facility-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .facility-management-content {
+    gap: 18px;
+  }
+
+  .facility-section-heading {
+    align-items: flex-start;
+  }
+
+  .facility-section-heading > select,
+  .facility-filter select {
+    width: 100%;
+  }
+
+  .facility-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .facility-admin-card {
+    padding: 16px;
+  }
+
+  .facility-modal-backdrop {
+    align-items: center;
+    padding: 12px;
+  }
+
+  .facility-management-modal,
+  .facility-confirmation-modal {
+    max-height: 92vh;
+  }
+
+  .facility-modal-header,
+  .facility-modal-body {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .facility-modal-footer {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .facility-add-form {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .facility-add-form .facility-modal-footer {
+    margin-right: -18px;
+    margin-left: -18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .facility-admin-card-footer {
+    align-items: flex-start;
+  }
+
+  .facility-admin-card-footer .admin-text-button {
+    white-space: normal;
+    text-align: right;
+  }
+
+  .facility-modal-footer,
+  .facility-confirmation-actions {
+    flex-direction: column-reverse;
+  }
+
+  .facility-modal-footer button,
+  .facility-confirmation-actions button {
+    width: 100%;
+  }
+
+  .facility-request-actions {
+    flex-direction: column-reverse;
+  }
+}
